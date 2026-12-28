@@ -1,6 +1,8 @@
 services:
   pocket-id:
     image: ghcr.io/pocket-id/pocket-id:v3.5.0
+    # Matches the existing production data volume owner; see UPGRADE-v3.md.
+    user: "1000:1000"
     container_name: pocket-id
     restart: unless-stopped
     env_file:
