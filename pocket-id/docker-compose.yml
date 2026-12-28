@@ -1,14 +1,19 @@
 services:
   pocket-id:
-    image: ghcr.io/pocket-id/pocket-id:v2.19.3
+    image: ghcr.io/pocket-id/pocket-id:v3.5.0
+    # Matches the existing production data volume owner; see UPGRADE-v3.md.
+    user: "1000:1000"
     container_name: pocket-id
     restart: unless-stopped
     env_file:
       - ../stack.env
+    environment:
+      ALLOW_INSECURE_CALLBACK_URLS: "true"
     ports:
       - 1411:1411
     volumes:
       - pocket-id_data:/app/data
+      - pocket-id_cache:/app/cache
     healthcheck:
       test: ["CMD", "/app/pocket-id", "healthcheck"]
       interval: 1m30s
@@ -18,3 +23,4 @@ services:
 
 volumes:
   pocket-id_data: {}
+  pocket-id_cache: {}
