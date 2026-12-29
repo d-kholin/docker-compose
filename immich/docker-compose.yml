@@ -6,6 +6,7 @@ services:
       - ../stack.env
     volumes:
       - /home/michael/immich-uploads:/usr/src/app/upload
+      - server-cache:/cache
     ports:
       - 2283:2283
     depends_on:
@@ -42,5 +43,6 @@ services:
     restart: always
 
 volumes:
+  server-cache:
   pgdata:
   model-cache:
